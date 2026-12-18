@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BinSearch Lab — Busca Binária Interativa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo" data-view="home">BinSearch Lab</a>
+      <nav aria-label="Menu principal">
+        <button class="nav-btn active" data-view="home">Início</button>
+        <button class="nav-btn" data-view="algoritmo">Busca Binária</button>
+        <button class="nav-btn" data-view="historico">Histórico</button>
+        <button class="nav-btn" data-view="sobre">Sobre</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PÁGINA INICIAL -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <h1>Explorando a Busca Binária</h1>
+        <p>
+          Aplicação web interativa para testar, visualizar cada corte do array e entender
+          por que a busca binária é muito mais rápida do que procurar item por item.
+        </p>
+        <button class="btn-primary" id="btn-comecar">Testar Agora</button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <h3>Dividir para Conquistar</h3>
+          <p>A cada comparação, o algoritmo descarta metade da lista ordenada.</p>
+        </div>
+        <div class="card">
+          <h3>Visualização de Passos</h3>
+          <p>Veja o índice de <strong>início</strong>, <strong>meio</strong> e <strong>fim</strong> em cada tentativa.</p>
+        </div>
+        <div class="card">
+          <h3>Histórico Local</h3>
+          <p>As últimas 15 buscas ficam salvas automaticamente no seu navegador.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA DA BUSCA BINÁRIA -->
+    <section id="view-algoritmo" class="view">
+      <div class="algo-panel">
+        <div class="algo-header">
+          <h2>Busca Binária</h2>
+          <p>
+            Informe uma lista de números em <strong>ordem crescente</strong> e o valor que deseja encontrar.
+            O algoritmo retorna o índice (posição começando em 0) ou <code>-1</code> se não encontrar.
+          </p>
+        </div>
+
+        <form id="algo-form" novalidate>
+          <div class="inputs-grid">
+            <div class="input-group">
+              <label for="input-arr">Lista ordenada (separada por vírgula)</label>
+              <input type="text" id="input-arr" placeholder="Ex: 2, 5, 8, 12, 16, 23, 38" />
+            </div>
+            <div class="input-group">
+              <label for="input-alvo">Elemento a buscar</label>
+              <input type="text" id="input-alvo" placeholder="Ex: 16" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Calcular</button>
+            <button type="button" id="btn-exemplos" class="btn-secondary">Carregar Exemplo</button>
+          </div>
+          <p id="erro-msg" class="erro-msg" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div id="resultado-box" class="resultado-box hidden">
+          <span class="resultado-label">Resultado</span>
+          <div id="resultado-valor" class="resultado-valor"></div>
+        </div>
+
+        <div id="passos-box" class="passos-box hidden">
+          <h3>Passo a Passo Visual</h3>
+          <div class="legenda">
+            <span><i class="dot dot-ativo"></i> Intervalo atual</span>
+            <span><i class="dot dot-meio"></i> Meio testado</span>
+            <span><i class="dot dot-achado"></i> Encontrado</span>
+            <span><i class="dot dot-fora"></i> Descartado</span>
+          </div>
+          <div id="passos-lista" class="passos-lista"></div>
+        </div>
+
+        <div class="codigo-box">
+          <h3>Implementação em JavaScript</h3>
+          <pre><code id="codigo-fonte"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- PÁGINA DE HISTÓRICO -->
+    <section id="view-historico" class="view">
+      <div class="section-header">
+        <h2>Histórico de Execuções</h2>
+        <button id="btn-limpar-historico" class="btn-danger">Limpar Histórico</button>
+      </div>
+      <p class="subtitle">Últimas 15 buscas salvas com <code>LocalStorage</code>.</p>
+      <div id="historico-container" class="historico-container"></div>
+    </section>
+
+    <!-- PÁGINA SOBRE -->
+    <section id="view-sobre" class="view">
+      <h2>Sobre o Projeto</h2>
+      <div class="card sobre-card">
+        <p><strong>Projeto:</strong> BinSearch Lab — Superatividade de Algoritmos Clássicos</p>
+        <p><strong>Algoritmo escolhido:</strong> Busca Binária (<code>buscaBinaria(arr, elemento)</code>)</p>
+        <p><strong>Integrantes da dupla:</strong> [Fellype Gabriel Ferreira Campos]</p>
+        <p><strong>Turma:</strong> [QUA.2026.030 / noturno]</p>
+        <p><strong>Objetivo:</strong> Ajudar estudantes a compreender a lógica da busca binária com validação de entradas, passo a passo visual e histórico persistente.</p>
+        <p><strong>Tecnologias:</strong> HTML5, CSS3 responsivo e JavaScript puro (ES6+ com LocalStorage).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>BinSearch Lab © 2026 — Trabalho em dupla</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
